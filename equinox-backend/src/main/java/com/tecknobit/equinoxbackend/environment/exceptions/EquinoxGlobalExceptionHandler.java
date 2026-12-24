@@ -24,8 +24,8 @@ import static com.tecknobit.equinoxcore.network.ResponseStatus.FAILED;
  * The {@code EquinoxGlobalExceptionHandler} class is useful to convert validation failures
  * and Equinox exceptions into HTTP responses
  *
- * <p>Responses with a message use the Equinox failure envelope. A validation message
- * that cannot be resolved may produce a response without a body
+ * <p>Responses use the Equinox failure envelope. When the message source cannot resolve a message,
+ * the envelope contains the original validation message or the exception message key
  *
  * @author N7ghtm4r3 - Tecknobit
  *
@@ -75,7 +75,6 @@ public class EquinoxGlobalExceptionHandler {
      * @param exception The exception supplying the message data and HTTP status
      *
      * @return the failure response as {@link ResponseEntity} of {@link String}
-     * @throws NoSuchMessageException if neither the message nor its fallback can be resolved
      * @throws IllegalArgumentException if the selected HTTP status is invalid
      */
     @ExceptionHandler(EquinoxException.class)
@@ -113,13 +112,13 @@ public class EquinoxGlobalExceptionHandler {
      * Method used to resolve the exception message with its formatting arguments and locale
      *
      * <p>If the message source throws {@link NoSuchMessageException}, the unknown-server-error
-     * key is resolved with the same arguments and locale. A message source configured to return
-     * unresolved keys may return the key directly without using this fallback
+     * key is resolved with the same arguments and locale. The exception message key is returned when
+     * this fallback cannot be resolved either. A message source configured to return unresolved keys
+     * may return the key directly without using this fallback
      *
      * @param exception The exception supplying the message key, arguments, and locale
      *
-     * @return the resolved message as {@link String}
-     * @throws NoSuchMessageException if the fallback message cannot be resolved
+     * @return the resolved message, or the message key when no translation is available as {@link String}
      */
     @Returner
     protected String getInternationalizedMessage(EquinoxException exception) {
@@ -130,7 +129,7 @@ public class EquinoxGlobalExceptionHandler {
         try {
             return messageSource.getMessage(key, args, locale);
         } catch (NoSuchMessageException suchMessageException) {
-            return messageSource.getMessage(UNKNOWN_SERVER_ERROR_MESSAGE, args, locale);
+            return messageSource.getMessage(UNKNOWN_SERVER_ERROR_MESSAGE, args, key, locale);
         }
     }
 
