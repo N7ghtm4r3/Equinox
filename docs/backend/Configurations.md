@@ -37,8 +37,8 @@ and provide an `EquinoxUsersRepository` bean for your user type
 
 The access denied handler uses the `localeResolver` bean supplied by
 [EquinoxLocaleConfig](#equinoxlocaleconfig) and delegates the exception to the MVC
-`handlerExceptionResolver`. Register [EquinoxGlobalExceptionHandler](Exceptions/EquinoxGlobalExceptionHandler.md#registration)
-to produce the localized Equinox failure response
+`handlerExceptionResolver`. The [EquinoxGlobalExceptionHandler](Exceptions/EquinoxGlobalExceptionHandler.md#registration),
+registered automatically by default, produces the localized Equinox failure response
 
 With the default locale resolver, authenticated users use their stored language; absent, unauthenticated,
 or anonymous authentication uses the request locale. The handler resolves this locale explicitly because

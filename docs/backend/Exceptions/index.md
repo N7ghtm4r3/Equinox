@@ -1,7 +1,7 @@
 # Overview
 
-The backend provides exceptions for rejected requests, forbidden operations, and server
-failures. They are available in
+The backend provides exceptions for rejected requests, forbidden operations, invalid form
+input, and server failures. They are available in
 `com.tecknobit.equinoxbackend.environment.exceptions`
 
 The [global exception handler](EquinoxGlobalExceptionHandler.md) converts these exceptions
@@ -13,9 +13,10 @@ into localized HTTP responses
 | --- | --- | --- |
 | `EquinoxBadRequestException` | 400 | `wrong_procedure` |
 | `EquinoxForbiddenException` | 403 | `not_authorized` |
+| `EquinoxFormException` | 427 | None, the key is required |
 | `EquinoxServerException` | 500 | `server_error` |
 
-All three extend `EquinoxException`. Constructors accept a custom message key,
+All four extend `EquinoxException`. Constructors accept a custom message key,
 formatting arguments, and a locale. Without an explicit locale, the exception captures
 the current Spring locale when created
 

@@ -246,7 +246,7 @@ backend configuration. Call it before starting the **SpringApplication**, as sho
     }
     ```
 
-!!! note "Component scanning and security auto-configuration"
+!!! note "Component scanning and auto-configuration"
 
     The examples scan Equinox packages to discover the backend components
     `AutoConfigurationExcludeFilter` keeps registered auto-configurations, including `SecurityConfig`,
@@ -255,6 +255,11 @@ backend configuration. Call it before starting the **SpringApplication**, as sho
 
     This filter does not disable auto-configuration. See
     [SecurityConfig](Configurations.md#securityconfig) for replacing its default beans or using a subclass
+
+    The exception handler is a different case: `EquinoxGlobalExceptionHandler` is itself a scanned
+    component, so these examples register it directly and its auto-configured default is not needed.
+    A subclass declared in your application is added alongside it rather than replacing it. See
+    [its customization](Exceptions/EquinoxGlobalExceptionHandler.md#customization) before extending it
 
 !!! note
 
