@@ -45,8 +45,8 @@ public class EquinoxGlobalExceptionHandler {
      *
      * <p>The field default message is resolved as a message key using the current locale
      * and returned in the failure envelope. A missing field message uses the default bad-request
-     * exception. An unresolved key produces an empty body when the message source throws
-     * {@link NoSuchMessageException}
+     * exception. When the message source throws {@link NoSuchMessageException}, the field default
+     * message is returned without translation
      *
      * @param exception The validation failure to handle
      *
@@ -64,7 +64,8 @@ public class EquinoxGlobalExceptionHandler {
             String response = assembleResponse(message);
             return ResponseEntity.badRequest().body(response);
         } catch (NoSuchMessageException e) {
-            return ResponseEntity.badRequest().build();
+            String response = assembleResponse(defaultMessage);
+            return ResponseEntity.badRequest().body(response);
         }
     }
 
