@@ -1,1 +1,2 @@
 com.tecknobit.equinoxbackend.environment.security.configuration.SecurityConfig
+com.tecknobit.equinoxbackend.environment.exceptions.configuration.EquinoxExceptionsAutoConfiguration
