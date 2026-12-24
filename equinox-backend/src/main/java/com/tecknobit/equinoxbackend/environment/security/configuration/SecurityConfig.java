@@ -206,10 +206,10 @@ public class SecurityConfig {
      * access is denied before MVC establishes its locale context. Delegates an
      * {@link EquinoxForbiddenException} carrying that locale to {@link #exceptionResolver}
      *
-     * <p>Register
+     * <p>The auto-configured
      * {@link com.tecknobit.equinoxbackend.environment.exceptions.EquinoxGlobalExceptionHandler}
-     * in the application context to produce the localized HTTP {@code 403} failure response.
-     * Override this method to customize the handler
+     * produces the localized HTTP {@code 403} failure response by default.
+     * Override this method to customize the access denied handler
      *
      * @return the access denied handler as {@link AccessDeniedHandler}
      */
