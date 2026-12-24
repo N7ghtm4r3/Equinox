@@ -30,8 +30,9 @@ jobs:
     if: >-
       ${{ github.event_name == 'push' &&
           (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop') }}
-    # Apple targets require macOS; project dependencies compile from this checkout.
-    runs-on: macos-15
+    # Kotlin cross-compiles the Apple klibs on Linux; cinterop, CocoaPods or Apple binaries would require macOS.
+    # Project dependencies compile from this checkout.
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       MODULE: ${{ inputs.module }}
