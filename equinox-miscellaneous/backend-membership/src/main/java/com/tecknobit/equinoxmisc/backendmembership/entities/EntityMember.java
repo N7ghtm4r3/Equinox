@@ -1,6 +1,7 @@
 package com.tecknobit.equinoxmisc.backendmembership.entities;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.tecknobit.equinoxbackend.annotations.EmptyConstructor;
 import com.tecknobit.equinoxbackend.environment.services.builtin.entities.EquinoxItem;
@@ -113,6 +114,15 @@ public abstract class EntityMember<MD extends Member, U extends EquinoxUser> ext
      */
     public String getEmail() {
         return member.getEmail();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    @JsonIgnore
+    public long getDeletedAt() {
+        return super.getDeletedAt();
     }
 
 }
